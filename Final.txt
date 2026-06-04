@@ -1,0 +1,60 @@
+import java.util.Scanner;
+public class Final {
+public static void main(String[] args) {
+Scanner entrada = new Scanner(System.in);
+int numeroVentas;
+do {
+System.out.print("Ingrese el número de ventas a registrar (mínimo 3): ");
+numeroVentas = entrada.nextInt();
+if (numeroVentas < 3) {
+System.out.println("Aprenda a leer ,al menos 3 ventas.");
+}
+} while (numeroVentas < 3);
+String productoMayor = "";
+String productoMenor = "";
+String producto;
+double precioUnitario;
+int cantidad;
+double totalVenta;
+double totalGeneral = 0;
+double mayorVenta = 0;
+double menorVenta = 0;
+for (int i = 1; i <= numeroVentas; i++) {
+entrada.nextLine();
+System.out.println("Venta #" + i);
+System.out.print("Nombre del producto: ");
+producto = entrada.nextLine();
+System.out.print("Precio unitario: ");
+precioUnitario = entrada.nextDouble();
+System.out.print("Cantidad vendida: ");
+cantidad = entrada.nextInt();
+totalVenta = precioUnitario * cantidad;
+System.out.println("Detalle de la venta:");
+System.out.println("Producto: " + producto);
+System.out.println("Cantidad: " + cantidad);
+System.out.println("Total: " + totalVenta);
+totalGeneral += totalVenta;
+if (i == 1) {
+mayorVenta = totalVenta;
+menorVenta = totalVenta;
+productoMayor = producto;
+productoMenor = producto;
+} else {
+if (totalVenta > mayorVenta) {
+mayorVenta = totalVenta;
+productoMayor = producto;
+}
+if (totalVenta < menorVenta) {
+menorVenta = totalVenta;
+productoMenor = producto;
+}
+}
+}
+double promedioVentas = totalGeneral / numeroVentas;
+System.out.println(" RESUMEN DEL DÍA ");
+System.out.println("Total general de ventas: " + totalGeneral);
+System.out.println("Promedio de ventas realizadas: " + promedioVentas);
+System.out.println("Venta de mayor valor: " + productoMayor + " con $" + mayorVenta);
+System.out.println("Venta de menor valor: " + productoMenor + " con $" + menorVenta);
+    }
+}
